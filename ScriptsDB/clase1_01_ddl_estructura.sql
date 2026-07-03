@@ -1,0 +1,68 @@
+-- =============================================================================
+-- SCRIPT DE CLASE: BASE DE DATOS (clase1_01_ddl_estructura.sql)
+-- TEMAS: Definición de Estructura (DDL), Restricciones y Joins
+-- =============================================================================
+
+-- Creación de la tabla PERSONA
+CREATE TABLE PERSONA (
+    ID_PERSONA INT PRIMARY KEY,
+    NOMBRE VARCHAR2(50) NOT NULL,
+    APELLIDO_PATERNO VARCHAR2(50) NOT NULL,
+    EDAD INT
+);
+
+-- Creación de la tabla INE (Relación 1:1 con PERSONA)
+CREATE TABLE INE (
+    ID_INE INT PRIMARY KEY,
+    CLAVE VARCHAR2(18) NOT NULL,
+    FECHA_TRAMITE DATE NOT NULL,
+    FK_PERSONA INT NOT NULL UNIQUE,
+    FOREIGN KEY (FK_PERSONA) REFERENCES PERSONA(ID_PERSONA)
+);
+
+-- =============================================================================
+-- CONSULTAS CON JOINS (ADAPTADO A TUS TABLAS)
+-- =============================================================================
+
+-- A) INNER JOIN: Registros que coinciden en ambas tablas
+SELECT *
+FROM PERSONA P
+INNER JOIN INE I ON P.ID_PERSONA = I.FK_PERSONA;
+
+-- B) LEFT JOIN: Todas las personas, tengan o no INE asignado
+SELECT P.NOMBRE, P.APELLIDO_PATERNO AS APP, I.CLAVE
+FROM PERSONA P
+LEFT JOIN INE I ON P.ID_PERSONA = I.FK_PERSONA
+WHERE P.NOMBRE = 'MARIA'
+ORDER BY P.NOMBRE ASC;
+
+-- C) FULL JOIN: Todo el universo de ambas tablas
+SELECT P.NOMBRE, P.APELLIDO_PATERNO AS APP, I.CLAVE
+FROM PERSONA P
+FULL JOIN INE I ON P.ID_PERSONA = I.FK_PERSONA
+ORDER BY P.NOMBRE ASC;
+
+----CARDINALIDAD UNO A MUCHOS
+--- AUTOR -- LIBROS    -> UN AUTOR ESCRIBE MUCHOS LIBROS,
+--- LA LLAVE FORANEA SIEMPRE VA EN LA TABLA DE MUCHOS (TABLA DEBIL)
+--- DEBEN SER ATOMICAS
+
+CREATE TABLE AUTOR(
+    ID_AUTOR INT PRIMARY KEY,
+    NOMBRE VARCHAR2(100) NOT NULL,
+    APELLIDO_PATERNO VARCHAR2(100) NOT NULL,
+    APELLIDO_MATERNO VARCHAR2(100) NOT NULL
+):
+
+INSERT INTO AUTOR VALUES(1,'LUIS','TORRES',NULL):
+
+CREATE TABLE LIBROS(
+    ID_LIBRO INT PRIMARY KEY,
+    TITULO VARCHAR2(100) NOT NULL,
+    PRECIO FLOAT NOT NULL,
+    DESCRIPCION VARCHAR2(100),
+    ID_AUTOR INT NOT NULL,
+    FOREIGN KEY (ID_AUTOR) REFERENCES AUTOR(ID_AUTOR)
+);
+
+
